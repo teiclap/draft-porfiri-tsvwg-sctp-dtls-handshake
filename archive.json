@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:27:51.504161+00:00",
+  "timestamp": "2026-11-29T05:07:53.100230+00:00",
   "repo": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
   "labels": [
     {
@@ -2693,13 +2693,13 @@
       "labels": [],
       "body": "Even if the chunk draft has not been adjusted yet, here we assume that new key usage is notifies to KM via API.",
       "createdAt": "2026-11-06T12:29:16Z",
-      "updatedAt": "2026-11-25T15:57:26Z",
+      "updatedAt": "2026-11-27T14:32:47Z",
       "baseRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "baseRefName": "main",
       "baseRefOid": "931dd395e1c5364c62c0c3e784d84fdf15d79c6e",
       "headRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "headRefName": "issue52",
-      "headRefOid": "383cbb646bf09093e7bf9637dcc05d17b3888e2b",
+      "headRefOid": "fd646fdf36a58eb5e825baf6e8d3a17bdd640756",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -2829,6 +2829,246 @@
               "body": "I agree. There are quite a number of changes in the document though. My editing is not over yet\n",
               "createdAt": "2026-11-25T15:46:54Z",
               "updatedAt": "2026-11-25T15:46:58Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABau_4Kg",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:44:49Z",
+          "updatedAt": "2026-11-27T13:44:49Z",
+          "comments": [
+            {
+              "originalPosition": 234,
+              "body": "So that link is back to this sections paraent section. I don't see the point with it, what was the intention?  ",
+              "createdAt": "2026-11-27T13:44:49Z",
+              "updatedAt": "2026-11-27T13:44:49Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavA3pA",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:46:12Z",
+          "updatedAt": "2026-11-27T13:46:13Z",
+          "comments": [
+            {
+              "originalPosition": 250,
+              "body": "Here I think the \"MAY\" is actually correct. It declares normatively that the an implementation can allow the result after a restart to arrive in a different configuration. ",
+              "createdAt": "2026-11-27T13:46:13Z",
+              "updatedAt": "2026-11-27T13:46:13Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavCJQQ",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:48:00Z",
+          "updatedAt": "2026-11-27T13:48:00Z",
+          "comments": [
+            {
+              "originalPosition": 258,
+              "body": "This MUST is one that some particular implementations may choose to ignore so it may best to no use RFC 2119 language for it. Those that needs rekeying will have support for rekeying. ",
+              "createdAt": "2026-11-27T13:48:00Z",
+              "updatedAt": "2026-11-27T13:48:00Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavC2dA",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:48:59Z",
+          "updatedAt": "2026-11-27T13:48:59Z",
+          "comments": [
+            {
+              "originalPosition": 272,
+              "body": "Also here a reference to the parent section, don't understand purpose. ",
+              "createdAt": "2026-11-27T13:48:59Z",
+              "updatedAt": "2026-11-27T13:48:59Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavD8Bw",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:50:33Z",
+          "updatedAt": "2026-11-27T13:50:34Z",
+          "comments": [
+            {
+              "originalPosition": 284,
+              "body": "The two next paragraphs appear to be in the wrong place. ",
+              "createdAt": "2026-11-27T13:50:33Z",
+              "updatedAt": "2026-11-27T13:50:34Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavK4mA",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:00:09Z",
+          "updatedAt": "2026-11-27T14:00:09Z",
+          "comments": [
+            {
+              "originalPosition": 490,
+              "body": "Is this sentence really true. Currently to my understanding you will be able to export the new restart DKC prior to when it can be installed or should be stored in persistent storage. ",
+              "createdAt": "2026-11-27T14:00:09Z",
+              "updatedAt": "2026-11-27T14:00:09Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavMA2A",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:01:42Z",
+          "updatedAt": "2026-11-27T14:01:43Z",
+          "comments": [
+            {
+              "originalPosition": 492,
+              "body": "The end ofth sentence on line 612, 613 appears in contradiction with the next starting on line 613 when it comes to overlapping epochs that may happen when one have a restart on epoch 3. ",
+              "createdAt": "2026-11-27T14:01:42Z",
+              "updatedAt": "2026-11-27T14:01:43Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavOr6w",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:04:52Z",
+          "updatedAt": "2026-11-27T14:04:52Z",
+          "comments": [
+            {
+              "originalPosition": 498,
+              "body": "Please remove all that is not specific to this doc assuming the existing notification has been correct so it triggers also on epoch 3. There is no point to put in text that is for another document. Also there is already an issue for this on DTLS chunk: https://github.com/gloinul/draft-westerlund-tsvwg-sctp-dtls-chunk/issues/188\n",
+              "createdAt": "2026-11-27T14:04:52Z",
+              "updatedAt": "2026-11-27T14:04:52Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavQkOQ",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:07:00Z",
+          "updatedAt": "2026-11-27T14:07:00Z",
+          "comments": [
+            {
+              "originalPosition": 570,
+              "body": "This will require discussion. I don't think we have a secure way of installing the new restart DKC early when the old has epoch 3 and the new also is for epoch 3. However, I think this is not an issue that we need to optimize, only ensure that it work reliable where it can work. ",
+              "createdAt": "2026-11-27T14:07:00Z",
+              "updatedAt": "2026-11-27T14:07:00Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavTRRQ",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:10:09Z",
+          "updatedAt": "2026-11-27T14:10:09Z",
+          "comments": [
+            {
+              "originalPosition": 582,
+              "body": "Strongly disagree that the DTLS chunk ever should have two DKCs for the same epoch. The simpler solution is to leave a very short window of vulnerability until primary DKC has been installed and in use, then install the new restart DKC. Anyway if a second restart would happen it would anyway be required to dump the old key as it can't be reused twice. ",
+              "createdAt": "2026-11-27T14:10:09Z",
+              "updatedAt": "2026-11-27T14:10:09Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavVGwA",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:12:28Z",
+          "updatedAt": "2026-11-27T14:12:28Z",
+          "comments": [
+            {
+              "originalPosition": 654,
+              "body": "To improve this figure I think we need to add 9 on the right side of the RKI sending, and a step 10 on the reception on the client side. Then one can separate the action that is performed when both 8a and 8b has happened, and then in 10 when RKI is received in in client. ",
+              "createdAt": "2026-11-27T14:12:28Z",
+              "updatedAt": "2026-11-27T14:12:28Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABavk9Kw",
+          "commit": {
+            "abbreviatedOid": "fd646fd"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T14:32:47Z",
+          "updatedAt": "2026-11-27T14:32:47Z",
+          "comments": [
+            {
+              "originalPosition": 887,
+              "body": "I don't like this special comments in the grap. I think we should try have the details in the description. And it is not obvious to me that one should install the Restart early, we should discuss that more. ",
+              "createdAt": "2026-11-27T14:32:47Z",
+              "updatedAt": "2026-11-27T14:32:47Z"
             }
           ]
         }
