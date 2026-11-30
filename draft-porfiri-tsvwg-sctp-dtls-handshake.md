@@ -774,9 +774,7 @@ including:
   6. |  +--->| READ N+1, Restart N+1         |    |  |
      |  |    +-----------[RKI]-------------->|    |  |  7b.
      |  |    |                               |<---+  |  7a.
-     |  |    |  (on own done: Restart N+1)   |    |  |
-     |  |    |  (on own done + cli RKI:      |    |  |
-     |  |    |   install RX+TX Primary N+1,  |    |  |
+     |  |    |   (install RX+TX Primary N+1, |    |  |
      |  |    |   TX->N+1)                    |    |  |
      |  |    |<----------[RKI]---------------+    |  |
   8. |  |    |   WRITE N+1, drain, TX->N+1   |    |  |
