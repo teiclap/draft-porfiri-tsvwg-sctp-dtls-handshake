@@ -2403,14 +2403,14 @@ the rekeying TLS handshake.<a href="#section-6.2.2-3.2.1" class="pilcrow">¶</a>
 <figure id="figure-4">
             <div id="section-6.2.2-5.1">
               <div class="alignCenter art-svg artwork" id="section-6.2.2-5.1.1">
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="544" width="472" viewBox="0 0 472 544" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
-                  <path d="M 40,48 L 40,496" fill="none" stroke="black"></path>
-                  <path d="M 64,96 L 64,448" fill="none" stroke="black"></path>
-                  <path d="M 104,96 L 104,448" fill="none" stroke="black"></path>
-                  <path d="M 224,416 L 224,424" fill="none" stroke="black"></path>
-                  <path d="M 360,96 L 360,448" fill="none" stroke="black"></path>
-                  <path d="M 400,96 L 400,448" fill="none" stroke="black"></path>
-                  <path d="M 424,48 L 424,496" fill="none" stroke="black"></path>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="512" width="472" viewBox="0 0 472 512" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
+                  <path d="M 40,48 L 40,464" fill="none" stroke="black"></path>
+                  <path d="M 64,96 L 64,416" fill="none" stroke="black"></path>
+                  <path d="M 104,96 L 104,416" fill="none" stroke="black"></path>
+                  <path d="M 224,384 L 224,392" fill="none" stroke="black"></path>
+                  <path d="M 360,96 L 360,416" fill="none" stroke="black"></path>
+                  <path d="M 400,96 L 400,416" fill="none" stroke="black"></path>
+                  <path d="M 424,48 L 424,464" fill="none" stroke="black"></path>
                   <path d="M 112,128 L 192,128" fill="none" stroke="black"></path>
                   <path d="M 288,128 L 360,128" fill="none" stroke="black"></path>
                   <path d="M 72,192 L 104,192" fill="none" stroke="black"></path>
@@ -2420,13 +2420,13 @@ the rekeying TLS handshake.<a href="#section-6.2.2-3.2.1" class="pilcrow">¶</a>
                   <path d="M 104,272 L 192,272" fill="none" stroke="black"></path>
                   <path d="M 240,272 L 352,272" fill="none" stroke="black"></path>
                   <path d="M 368,288 L 400,288" fill="none" stroke="black"></path>
-                  <path d="M 112,368 L 192,368" fill="none" stroke="black"></path>
-                  <path d="M 240,368 L 360,368" fill="none" stroke="black"></path>
+                  <path d="M 112,336 L 192,336" fill="none" stroke="black"></path>
+                  <path d="M 240,336 L 360,336" fill="none" stroke="black"></path>
                   <polygon class="arrowhead" points="400,224 388,218.4 388,229.6" fill="black" transform="rotate(0,392,224)"></polygon>
                   <polygon class="arrowhead" points="400,192 388,186.4 388,197.6" fill="black" transform="rotate(0,392,192)"></polygon>
                   <polygon class="arrowhead" points="376,288 364,282.4 364,293.6" fill="black" transform="rotate(180,368,288)"></polygon>
                   <polygon class="arrowhead" points="360,272 348,266.4 348,277.6" fill="black" transform="rotate(0,352,272)"></polygon>
-                  <polygon class="arrowhead" points="120,368 108,362.4 108,373.6" fill="black" transform="rotate(180,112,368)"></polygon>
+                  <polygon class="arrowhead" points="120,336 108,330.4 108,341.6" fill="black" transform="rotate(180,112,336)"></polygon>
                   <polygon class="arrowhead" points="120,128 108,122.4 108,133.6" fill="black" transform="rotate(180,112,128)"></polygon>
                   <polygon class="arrowhead" points="104,256 92,250.4 92,261.6" fill="black" transform="rotate(0,96,256)"></polygon>
                   <polygon class="arrowhead" points="80,224 68,218.4 68,229.6" fill="black" transform="rotate(180,72,224)"></polygon>
@@ -2477,53 +2477,42 @@ the rekeying TLS handshake.<a href="#section-6.2.2-3.2.1" class="pilcrow">¶</a>
                     <text x="216" y="276">[RKI]</text>
                     <text x="456" y="276">7b.</text>
                     <text x="456" y="292">7a.</text>
-                    <text x="136" y="308">(on</text>
-                    <text x="168" y="308">own</text>
-                    <text x="208" y="308">done:</text>
-                    <text x="264" y="308">Restart</text>
-                    <text x="316" y="308">N+1)</text>
-                    <text x="136" y="324">(on</text>
-                    <text x="168" y="324">own</text>
-                    <text x="204" y="324">done</text>
-                    <text x="232" y="324">+</text>
-                    <text x="256" y="324">cli</text>
-                    <text x="292" y="324">RKI:</text>
-                    <text x="160" y="340">install</text>
-                    <text x="216" y="340">RX+TX</text>
-                    <text x="272" y="340">Primary</text>
-                    <text x="324" y="340">N+1,</text>
-                    <text x="164" y="356">TX-&gt;N+1)</text>
-                    <text x="216" y="372">[RKI]</text>
-                    <text x="20" y="388">8.</text>
-                    <text x="152" y="388">WRITE</text>
-                    <text x="196" y="388">N+1,</text>
-                    <text x="244" y="388">drain,</text>
-                    <text x="304" y="388">TX-&gt;N+1</text>
-                    <text x="148" y="420">(first</text>
-                    <text x="192" y="420">use</text>
-                    <text x="216" y="420">N</text>
-                    <text x="236" y="420">1,</text>
-                    <text x="452" y="420">9.</text>
-                    <text x="152" y="436">start</text>
-                    <text x="204" y="436">drain)</text>
-                    <text x="108" y="468">(traffic</text>
-                    <text x="192" y="468">transitions</text>
-                    <text x="252" y="468">to</text>
-                    <text x="288" y="468">epoch</text>
-                    <text x="328" y="468">N+1</text>
-                    <text x="364" y="468">DKC)</text>
-                    <text x="100" y="484">(after</text>
-                    <text x="168" y="484">draining:</text>
-                    <text x="236" y="484">remove</text>
-                    <text x="296" y="484">Primary</text>
-                    <text x="336" y="484">N</text>
-                    <text x="96" y="500">and</text>
-                    <text x="144" y="500">replace</text>
-                    <text x="208" y="500">Restart</text>
-                    <text x="248" y="500">N</text>
-                    <text x="276" y="500">with</text>
-                    <text x="328" y="500">Restart</text>
-                    <text x="380" y="500">N+1)</text>
+                    <text x="164" y="308">(install</text>
+                    <text x="224" y="308">RX+TX</text>
+                    <text x="280" y="308">Primary</text>
+                    <text x="332" y="308">N+1,</text>
+                    <text x="164" y="324">TX-&gt;N+1)</text>
+                    <text x="216" y="340">[RKI]</text>
+                    <text x="20" y="356">8.</text>
+                    <text x="152" y="356">WRITE</text>
+                    <text x="196" y="356">N+1,</text>
+                    <text x="244" y="356">drain,</text>
+                    <text x="304" y="356">TX-&gt;N+1</text>
+                    <text x="148" y="388">(first</text>
+                    <text x="192" y="388">use</text>
+                    <text x="216" y="388">N</text>
+                    <text x="236" y="388">1,</text>
+                    <text x="452" y="388">9.</text>
+                    <text x="152" y="404">start</text>
+                    <text x="204" y="404">drain)</text>
+                    <text x="108" y="436">(traffic</text>
+                    <text x="192" y="436">transitions</text>
+                    <text x="252" y="436">to</text>
+                    <text x="288" y="436">epoch</text>
+                    <text x="328" y="436">N+1</text>
+                    <text x="364" y="436">DKC)</text>
+                    <text x="100" y="452">(after</text>
+                    <text x="168" y="452">draining:</text>
+                    <text x="236" y="452">remove</text>
+                    <text x="296" y="452">Primary</text>
+                    <text x="336" y="452">N</text>
+                    <text x="96" y="468">and</text>
+                    <text x="144" y="468">replace</text>
+                    <text x="208" y="468">Restart</text>
+                    <text x="248" y="468">N</text>
+                    <text x="276" y="468">with</text>
+                    <text x="328" y="468">Restart</text>
+                    <text x="380" y="468">N+1)</text>
                   </g>
                 </svg><a href="#section-6.2.2-5.1.1" class="pilcrow">¶</a>
 </div>
