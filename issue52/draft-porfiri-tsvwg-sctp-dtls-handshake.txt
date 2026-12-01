@@ -5,10 +5,10 @@
 TSVWG                                                         C. Porfiri
 Internet-Draft                                             M. Westerlund
 Intended status: Standards Track                       J. Preuß Mattsson
-Expires: 3 June 2027                                            Ericsson
+Expires: 4 June 2027                                            Ericsson
                                                                 M. Tüxen
                                          Münster Univ. of Appl. Sciences
-                                                        30 November 2026
+                                                         1 December 2026
 
 
    Transport Layer Security (TLS)-Based Key Management for the Stream
@@ -58,7 +58,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 4 June 2027.
 
 Copyright Notice
 
@@ -347,7 +347,7 @@ Table of Contents
    registries SHOULD NOT be supported.  Non-AEAD cipher suites or cipher
    suites without confidentiality MUST NOT be supported.  Cipher suites
    and parameters that do not provide ephemeral key-exchange MUST NOT be
-   supported (Section 3).
+   supported.
 
    The cipher suites negotiated in the key management TLS connection
    MUST include only those supported by the DTLS Chunk Protection
@@ -381,33 +381,27 @@ Table of Contents
 
    This requirement is independent of the key management role: the
    Client and Server roles are re-derived from the SCTP handshake and
-   may differ after an SCTP restart (Section 6.3), but an endpoint that
+   MAY differ after an SCTP restart (Section 6.3), but an endpoint that
    changes role MUST still present the same authenticated identity.
 
 3.4.  Rekeying Considerations
 
-   Implementations MUST support criteria for initiating rekeying.
-   Implementations are RECOMMENDED to rekey at least every hour and
-   every 100 GB of data, which matches what is specified for IPsec in
-   [ANSSI-DAT-NT-003].
+   Implementations need to implement criteria for when to initiate
+   rekeying.  Implementations are RECOMMENDED to rekey at least every
+   hour and every 100 GB of data, which matches what is specified for
+   IPsec in [ANSSI-DAT-NT-003].
 
    Implementations MUST set up a new TLS connection using a full
    handshake with new certificates before any certificate used in the
    most recent handshake expires.
 
-   The PSK key exchange mode psk_ke MUST NOT be used as it does not
-   provide ephemeral key exchange (Section 3).  The TLS Key Update
-   procedure MUST NOT be used, as it does not provide a new ephemeral
-   key for the key exporter.
+   The TLS Key Update procedure MUST NOT be used, as it does not provide
+   a new ephemeral key for the key exporter.
 
    TLS 1.3 tickets MAY be used for session resumption (see Section 3.5).
 
    An endpoint MUST NOT have more than one key management TLS connection
    per SCTP association at any time.
-
-   A Rekey Request received while a rekeying procedure is in progress
-   MUST be ignored (Section 6.2.4), and the server key manager MUST NOT
-   send a Rekey Request while a rekeying procedure is in progress.
 
    A rekeying procedure, whether triggered locally (for example, by the
    criteria above or by a manual intervention) or by a Rekey Request, is
@@ -500,7 +494,8 @@ Table of Contents
    discarded.  A Read Key Installed control message that the key manager
    is not expecting, and a Rekey Request received by the server key
    manager or before the initial establishment (Section 6.1) has
-   completed, MUST also be silently discarded.
+   completed, SHOULD abort the SCTP association with a Protocol
+   Violation error cause (Section 3.3.10.13 of [RFC9260]).
 
 4.2.1.  Read Key Installed
 
@@ -591,11 +586,8 @@ Table of Contents
    Client as its read keys.  The endpoint with Server role does the
    reverse.
 
-   The length of each exported value is determined by the negotiated
-   cipher suite.  The Key and SN_KEY values have the key length of the
-   AEAD algorithm (Section 7.3 of [RFC9846] and Section 4.2.3 of
-   [RFC9147]), and the IV value has the length of the per-record nonce
-   (iv_length in Section 7.3 of [RFC9846]).
+   The length of exported material depends on the negotiated cipher
+   suite.
 
 5.4.  DKC Installation
 
@@ -621,15 +613,11 @@ Table of Contents
    but never used for regular traffic) so that both endpoints have a
    consistent view of sequence numbers and replay window.  The Restart
    DKC requirements in Section 6.3.1 apply.  If SCTP restart is
-   supported, the Restart DKC is committed to persistent secure storage,
-   replacing the previously stored one, as soon as it has been exported,
-   and it is installed as soon as the endpoint's drain timer expires.
-   Since only one Restart DKC must be installed at any time, the new
-   Restart DKC replaces the old one (Section 6.3.1).
+   supported, the Restart DKC is committed to persistent secure storage.
 
 6.  Procedures
 
-   Steps that involve the Restart DKC apply only if SCTP restart is
+   Actions that involve the Restart DKC apply only if SCTP restart is
    supported by both endpoints (Section 6.3.1).
 
 6.1.  Initial Establishment
@@ -653,11 +641,11 @@ Table of Contents
             |  |    |                               |<---+  |    8a.
             |  |    | (wait for done + client RKI)  |    |  |
             |  |    |   (install RX+TX, enforce)    |    |  |
-            |  |    |<------------[RKI]-------------+    |  |
-         9. |  |    |   READ installed, enforce     |    |  |
+            |  |    |<------------[RKI]-------------+    |  |    9.
+        10. |  |    |   READ installed, enforce     |    |  |
             |  |    |                               |    |  |
             |                                               | -.
-        10. +-----------[protected APP DATA]--------------->|  | APP
+        11. +-----------[protected APP DATA]--------------->|  | APP
             +<----------[protected APP DATA]----------------+  +---
             |                    ...                        |  |
 
@@ -717,7 +705,9 @@ Table of Contents
    8.   When its own TLS handshake has completed (8a), the server key
         manager exports the Primary and Restart DKCs.  It proceeds only
         after it has also received the client key manager's Read Key
-        Installed control message (8b).  It then installs the read
+        Installed control message (8b).
+
+   9.   Once accomplished 8a and 8b, the server installs the read
         (receive) and write (send) keys of the Primary and Restart DKCs,
         the Primary DKC first, and stores the Restart DKC in persistent
         secure storage.  It then calls Require Protected SCTP Packets to
@@ -726,15 +716,20 @@ Table of Contents
         Installed control message (Section 4.2.1) to the client key
         manager.
 
-   9.   The client key manager receives the Read Key Installed control
+   10.  The client key manager receives the Read Key Installed control
         message, installs the Client-to-Server key material of the
         Primary DKC as its write (send) key, installs the read and write
         keys of the Restart DKC, and stores the Restart DKC in
         persistent secure storage, it calls Require Protected SCTP
         Packets to enforce DTLS chunk protection for all future packets,
-        and informs the ULP that the association is protected.
+        and informs the ULP that the association is protected.  The
+        client then starts the drain timer.
 
-   10.  Protected application traffic can begin.
+   11.  Protected application traffic can begin.  When the server key
+        manager is notified of the first use of the Primary DKC in a
+        received DTLS chunk (Section 7), it starts the drain timer.
+        When the drain timer expires in either peer, they install the
+        Reset DKC.
 
    If the TLS handshake fails, the key managers proceed as described in
    Section 8.
@@ -802,15 +797,15 @@ Table of Contents
              |  |    |                               |<---+  |  7a.
              |  |    |   (install RX+TX Primary N+1, |    |  |
              |  |    |   TX->N+1)                    |    |  |
-             |  |    |<----------[RKI]---------------+    |  |
-          8. |  |    |   WRITE N+1, drain, TX->N+1   |    |  |
+             |  |    |<----------[RKI]---------------+    |  |  8.
+          9. |  |    |   WRITE N+1, drain, TX->N+1   |    |  |
              |  |    |                               |    |  |
-             |  |    |  (first use N+1,              |    |  |  9.
+             |  |    |  (first use N+1,              |    |  |  10.
              |  |    |   start drain)                |    |  |
              |  |    |                               |    |  |
              |    (traffic transitions to epoch N+1 DKC)     |
-             |    (after draining: remove Primary N          |
-             |     and replace Restart N with Restart N+1)   |
+             |    (after draining: remove Primary and        |
+             |     Restart N)                                |
 
                         Figure 4: Rekeying Procedure
 
@@ -827,56 +822,59 @@ Table of Contents
 
    The procedure is as follows:
 
-   1.  If the server key manager needs to rekey, it sends a Rekey
-       Request control message (Section 4.2.2) to the client key
-       manager.  The server key manager does not start a TLS handshake.
+   1.   If the server key manager needs to rekey, it sends a Rekey
+        Request control message (Section 4.2.2) to the client key
+        manager.  The server key manager does not start a TLS handshake.
 
-   2.  The client key manager receives the Rekey Request.  If it is not
-       already rekeying, it proceeds to initiate a rekeying TLS
-       handshake (step 3).  If it is already rekeying, it ignores the
-       Rekey Request (see Section 6.2.4).
+   2.   The client key manager receives the Rekey Request.  If it is not
+        already rekeying, it proceeds to initiate a rekeying TLS
+        handshake (step 3).  If it is already rekeying, it ignores the
+        Rekey Request (see Section 6.2.4).
 
-   3.  The client key manager starts a rekeying TLS handshake to derive
-       the epoch N+1 DKCs and relays the resulting flight of TLS records
-       to the server key manager per Section 4.
+   3.   The client key manager starts a rekeying TLS handshake to derive
+        the epoch N+1 DKCs and relays the resulting flight of TLS
+        records to the server key manager per Section 4.
 
-   4.  The server key manager acts as the TLS server for the rekeying
-       handshake, as in step 5 of Section 6.1.
+   4.   The server key manager acts as the TLS server for the rekeying
+        handshake, as in step 5 of Section 6.1.
 
-   5.  The TLS endpoints continue to exchange TLS messages to complete
-       the TLS handshake.  The authenticated peer identity MUST remain
-       the same as in the previous TLS connections (see Section 3.3).
+   5.   The TLS endpoints continue to exchange TLS messages to complete
+        the TLS handshake.  The authenticated peer identity MUST remain
+        the same as in the previous TLS connections (see Section 3.3).
 
-   6.  The client key manager's TLS handshake completes.  It exports the
-       epoch N+1 Primary and Restart DKCs, installs the Server-to-Client
-       key material of the Primary DKC as its read (receive) key, and
-       then sends a Read Key Installed control message (Section 4.2.1)
-       to the server key manager.
+   6.   The client key manager's TLS handshake completes.  It exports
+        the epoch N+1 Primary and Restart DKCs, installs the Server-to-
+        Client key material of the Primary DKC as its read (receive)
+        key, and then sends a Read Key Installed control message
+        (Section 4.2.1) to the server key manager.  The client installs
+        the N+1 Restart DKC.
 
-   7.  When its own TLS handshake has completed (7a), the server key
-       manager exports the epoch N+1 Primary and Restart DKCs.  The
-       server key manager installs the epoch N+1 Primary DKC only after
-       it has also received the client key manager's Read Key Installed
-       control message (7b).  It then installs the read (receive) and
-       write (send) keys of the Primary DKC, switches sending to the
-       epoch N+1 Primary DKC ("Set Key to Use", Section 7.8 of
-       [I-D.ietf-tsvwg-sctp-dtls-chunk]) and then sends a Read Key
-       Installed control message (Section 4.2.1) to the client key
-       manager.
+   7.   When its own TLS handshake has completed (7a), the server key
+        manager exports the epoch N+1 Primary and Restart DKCs.  The
+        server key manager installs the epoch N+1 Primary DKC only after
+        it has also received the client key manager's Read Key Installed
+        control message (7b).
 
-   8.  The client key manager receives the Read Key Installed control
-       message (Section 4.2.1), installs the Client-to-Server key
-       material of the epoch N+1 Primary DKC as its write (send) key,
-       switches sending to the epoch N+1 Primary DKC, and starts the
-       drain timer (Section 6.2.3).  When the drain timer expires, it
-       removes the epoch N Primary DKC, it stores the epoch N+1 Restart
-       DKC in persistent secure storage and installs it.
+   8.   When both 7a and 7b are accomplished, the server installs the
+        read (receive) and write (send) keys of the Primary DKC,
+        switches sending to the epoch N+1 Primary DKC ("Set Key to Use",
+        Section 7.8 of [I-D.ietf-tsvwg-sctp-dtls-chunk]) and then sends
+        a Read Key Installed control message (Section 4.2.1) to the
+        client key manager.  The server installs the N+1 Restart DKC and
+        saves it into persistent storage.
 
-   9.  When the server key manager is notified of the first use of the
-       epoch N+1 Primary DKC in a received DTLS chunk (Section 7), it
-       starts the drain timer (Section 6.2.3).  When the drain timer
-       expires, it stores the epoch N+1 Restart DKC in persistent secure
-       storage and installs it.
+   9.   The client key manager receives the Read Key Installed control
+        message (Section 4.2.1), installs the Client-to-Server key
+        material of the epoch N+1 Primary DKC as its write (send) key,
+        switches sending to the epoch N+1 Primary DKC, it stores the
+        epoch N+1 Restart DKC in persistent secure storage, and starts
+        the drain timer (Section 6.2.3).  When the drain timer expires,
+        it removes the epoch N Primary and Restart DKC.
+
+   10.  When the server key manager is notified of the first use of the
+        epoch N+1 Primary DKC in a received DTLS chunk (Section 7), it
+        starts the drain timer (Section 6.2.3).  When the drain timer
+        expires, it removes the epoch N Primary and Restart DKC.
 
    If the TLS handshake fails, the key managers proceed as described in
    Section 8.
@@ -912,10 +910,10 @@ Table of Contents
    drain timer expires, the old Primary DKC are removed (Section 6.3.1).
 
    When the client key manager receives the Read Key Installed control
-   message in step 8, it knows that the server key manager is already
-   sending with the new Primary DKC.  It can therefore use a short drain
-   timer, long enough for reordered or delayed packets protected with
-   the old keys to be received.
+   message in step 9 of the rekey procedure Section 6.2.2, it knows that
+   the server key manager is already sending with the new Primary DKC.
+   It can therefore use a short drain timer, long enough for reordered
+   or delayed packets protected with the old keys to be received.
 
    The server key manager starts its drain timer when it is notified
    that the client key manager has started to use the new Primary DKC
@@ -937,11 +935,6 @@ Table of Contents
    epoch N+1), the client key manager treats an incoming Rekey Request
    as redundant and MUST ignore it while a rekeying procedure is already
    in progress.
-
-   Similarly, if the server key manager needs to rekey while a client-
-   initiated rekeying procedure is already in progress, it does not send
-   a Rekey Request, as the in-progress rekeying procedure already
-   satisfies the need.
 
 6.3.  SCTP Association Restart
 
@@ -976,9 +969,9 @@ Table of Contents
          5. |<-----[DTLS(COOKIE ACK)]----------------+   +----------
          6. |                                        | -'
             | (TLS handshake for new keys,           |
-            |     steps 7-13, as in rekey case)      |
+            |     steps 7-14, as in rekey case)      |
             |                                        |
-        14. +------[DTLS(protected APP DATA)]------->|  APP DATA
+        15. +------[DTLS(protected APP DATA)]------->|  APP DATA
             |<-----[DTLS(protected APP DATA)]--------+
             |                  ...                   |
 
@@ -1024,15 +1017,15 @@ Table of Contents
        is restarted at this point.  ULP traffic MAY begin immediately
        using the Restart DKC.
 
-   7.  Steps 7 to 13 perform the TLS 1.3 handshake and key installation,
-       and correspond one-to-one to steps 3 to 9 of the rekeying
+   7.  Steps 7 to 14 perform the TLS 1.3 handshake and key installation,
+       and correspond one-to-one to steps 3 to 10 of the rekeying
        procedure (Section 6.2.2).  In these steps, "epoch N" refers to
        the Restart DKC used to restart the association, and "epoch N+1"
        refers to the new Primary and Restart DKCs, which use epoch 3
        (Section 5.4 of [I-D.ietf-tsvwg-sctp-dtls-chunk]).  The steps
        differ from the rekeying procedure only as follows:
 
-       *  At the key transition (steps 11 and 12), each endpoint
+       *  At the key transition (steps 11 and 13), each endpoint
           switches the active DTLS key context from the Restart DKC to
           the new Primary DKC after the Read Key Installed exchange
           completes (the Read Key Installed messages themselves are
@@ -1040,11 +1033,11 @@ Table of Contents
           protection for the first time; the ULP was already informed at
           step 6.
 
-       *  At step 13, the server key manager starts the drain timer when
+       *  At step 14, the server key manager starts the drain timer when
           it is notified of the first use of the epoch 3 Primary DKC in
           a received DTLS chunk (Section 7).
 
-   14. Protected application traffic uses the new Primary DKC.
+   15. Protected application traffic uses the new Primary DKC.
 
    After restart, the new Primary DKC is required to use epoch 3 (the
    epoch resets), see Section 5.4 of [I-D.ietf-tsvwg-sctp-dtls-chunk].
@@ -1057,16 +1050,16 @@ Table of Contents
    as soon as possible after restart, to minimize the window during
    which no Restart DKC is available for a subsequent restart.
 
-   A failed restart during initial establishment is intended.  It can
-   only happen before initial establishment has completed at both
-   endpoints, so before user data is exchanged in both directions.  The
-   association does not proceed, and the ULP of each endpoint is
-   informed that the association has failed and needs to establish a new
-   association from the beginning, including a new initial establishment
-   (Section 6.1).  This document gives priority to the security and
-   confidentiality of the association over keeping it alive: an SCTP
-   restart is never performed without a Restart DKC that both endpoints
-   have derived from an authenticated TLS handshake.
+   An SCTP Restart attempt during initial establishent will fail, this
+   is meant for avoiding SCTP Restarts before initial establishment has
+   been completed at both endpoints, so before user data is exchanged in
+   both directions.  The association does not proceed, and the ULP of
+   each endpoint is informed that the association has failed and a new
+   association needs to be established from the beginning.  This
+   document gives priority to the security and confidentiality of the
+   association over keeping it alive: an SCTP restart is never performed
+   without a Restart DKC that both endpoints have derived from an
+   authenticated TLS handshake.
 
 7.  First Use Indication
 
@@ -1270,6 +1263,10 @@ Table of Contents
               1.3", RFC 9147, DOI 10.17487/RFC9147, April 2022,
               <https://www.rfc-editor.org/info/rfc9147>.
 
+   [RFC9149]  Pauly, T., Schinazi, D., and C.A. Wood, "TLS Ticket
+              Requests", RFC 9149, DOI 10.17487/RFC9149, April 2022,
+              <https://www.rfc-editor.org/info/rfc9149>.
+
    [RFC9260]  Stewart, R., Tüxen, M., and K. Nielsen, "Stream Control
               Transmission Protocol", RFC 9260, DOI 10.17487/RFC9260,
               June 2022, <https://www.rfc-editor.org/info/rfc9260>.
@@ -1306,10 +1303,6 @@ Table of Contents
    [RFC9525]  Saint-Andre, P. and R. Salz, "Service Identity in TLS",
               RFC 9525, DOI 10.17487/RFC9525, November 2023,
               <https://www.rfc-editor.org/info/rfc9525>.
-
-   [RFC9149]  Pauly, T., Schinazi, D., and C.A. Wood, "TLS Ticket
-              Requests", RFC 9149, DOI 10.17487/RFC9149, April 2022,
-              <https://www.rfc-editor.org/info/rfc9149>.
 
    [ANSSI-DAT-NT-003]
               Agence nationale de la sécurité des systèmes
