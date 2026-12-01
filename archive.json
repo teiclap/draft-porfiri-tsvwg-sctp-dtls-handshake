@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:07:53.100230+00:00",
+  "timestamp": "2026-12-01T13:47:49.391518+00:00",
   "repo": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
   "labels": [
     {
@@ -2302,21 +2302,21 @@
       "id": "PR_kwDORGnINM8AAAABMQrSXQ",
       "title": "Renamed the TLS exporter label to EXPORTER_DTLS_IN_SCTP.",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/pull/50",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Resolve issue #44 ",
       "createdAt": "2026-11-02T09:09:56Z",
-      "updatedAt": "2026-11-24T13:24:56Z",
+      "updatedAt": "2026-11-30T13:16:43Z",
       "baseRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "baseRefName": "main",
       "baseRefOid": "ece4e48011da9643141221cf77ecafc63ac24a9d",
       "headRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "headRefName": "issue44",
       "headRefOid": "79872ee83a338257d304cbdd53717461d2585ba6",
-      "closedAt": null,
+      "closedAt": "2026-11-30T13:16:43Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
@@ -2693,18 +2693,26 @@
       "labels": [],
       "body": "Even if the chunk draft has not been adjusted yet, here we assume that new key usage is notifies to KM via API.",
       "createdAt": "2026-11-06T12:29:16Z",
-      "updatedAt": "2026-11-27T14:32:47Z",
+      "updatedAt": "2026-12-01T11:35:37Z",
       "baseRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "baseRefName": "main",
       "baseRefOid": "931dd395e1c5364c62c0c3e784d84fdf15d79c6e",
       "headRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "headRefName": "issue52",
-      "headRefOid": "fd646fdf36a58eb5e825baf6e8d3a17bdd640756",
+      "headRefOid": "414bd67cd221fc3b382ffbea10476290fa45ac7c",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "teiclap",
+          "authorAssociation": "OWNER",
+          "body": "I am going to revert a number of stuff back, remove the section with requirements on chunk and the idea of 2 RDKC.",
+          "createdAt": "2026-11-30T07:18:22Z",
+          "updatedAt": "2026-11-30T07:18:22Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDORGnINM8AAAABWbt09A",
@@ -3069,6 +3077,26 @@
               "body": "I don't like this special comments in the grap. I think we should try have the details in the description. And it is not obvious to me that one should install the Restart early, we should discuss that more. ",
               "createdAt": "2026-11-27T14:32:47Z",
               "updatedAt": "2026-11-27T14:32:47Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABbWZ3ww",
+          "commit": {
+            "abbreviatedOid": "57a9b1f"
+          },
+          "author": "github-actions",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-01T11:34:22Z",
+          "updatedAt": "2026-12-01T11:34:22Z",
+          "comments": [
+            {
+              "originalPosition": 841,
+              "body": "````suggestion\n     Installed control message (7b).\n````",
+              "createdAt": "2026-12-01T11:34:22Z",
+              "updatedAt": "2026-12-01T11:34:22Z"
             }
           ]
         }
