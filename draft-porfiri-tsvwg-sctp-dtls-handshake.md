@@ -826,7 +826,7 @@ new epoch; TX->N+1 = switch sending to the epoch N+1 DKC.
      manager exports the epoch N+1 Primary and Restart DKCs.
      The server key manager installs the epoch N+1 Primary DKC only
      after it has also received the client key manager's Read Key
-     Installed control message (7b).  
+     Installed control message (7b).
 
   8. When both 7a and 7b are accomplished, the server installs the read
      (receive) and write (send) keys of the Primary DKC, switches
