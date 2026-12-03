@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T13:47:49.391518+00:00",
+  "timestamp": "2026-12-03T23:19:45.411500+00:00",
   "repo": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
   "labels": [
     {
@@ -460,7 +460,7 @@
       "labels": [],
       "body": "With the general shortining of the name of the solution to \"DTLS in SCTP\" should we change the TLS exporter label from:\nEXPORTER_TLS_FOR_DTLS_IN_SCTP\n\nTo:\nEXPORTER_DTLS_IN_SCTP\n\n",
       "createdAt": "2026-11-01T16:25:06Z",
-      "updatedAt": "2026-11-05T15:34:51Z",
+      "updatedAt": "2026-12-03T14:52:24Z",
       "closedAt": null,
       "comments": [
         {
@@ -469,6 +469,13 @@
           "body": "Considering to call the whole solution (D)TLS protected SCTP. \n",
           "createdAt": "2026-11-05T15:34:51Z",
           "updatedAt": "2026-11-05T15:34:51Z"
+        },
+        {
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "body": "New proposal EXPORTER_TLS_FOR_DTLS_CHUNK",
+          "createdAt": "2026-12-03T14:52:24Z",
+          "updatedAt": "2026-12-03T14:52:24Z"
         }
       ]
     },
@@ -525,15 +532,15 @@
       "id": "I_kwDORGnINM8AAAABbo7PsA",
       "title": "DTLS-OK for the TLS exporter",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/47",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Now that we are using TLS 1.3 and not DTLS 1.3, what is the meaning of the DTLS-Ok : Yes on the exporter label?\n\n",
       "createdAt": "2026-11-01T17:20:32Z",
-      "updatedAt": "2026-11-02T13:53:42Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:54:16Z",
+      "closedAt": "2026-12-03T14:54:16Z",
       "comments": [
         {
           "author": "gloinul",
@@ -541,6 +548,13 @@
           "body": "I do struggle to find information about what are the criteria for setting this to Y. @emanjon any input on this? ",
           "createdAt": "2026-11-02T13:53:42Z",
           "updatedAt": "2026-11-02T13:53:42Z"
+        },
+        {
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "body": "We think we can answer NO as we are using TLS. This is the currently specified in draft. ",
+          "createdAt": "2026-12-03T14:54:16Z",
+          "updatedAt": "2026-12-03T14:54:16Z"
         }
       ]
     },
@@ -549,15 +563,15 @@
       "id": "I_kwDORGnINM8AAAABbo8zHg",
       "title": "Section 9.3",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/48",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "'IANA is requested to create a new registry called \"DTLS Chunk Key Management Control Message Types\" in the Stream Control Transmission Protocol (SCTP) Parameters group. This registry governs the values of the Ctrl Type field of the control messages defined in Section 4.2.'\n\nShould this registry really be called this, or should it instead be called \"DTLS In SCTP Control Message Types\"?\n\n\n\n",
       "createdAt": "2026-11-01T17:23:13Z",
-      "updatedAt": "2026-11-05T15:36:49Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:50:30Z",
+      "closedAt": "2026-12-03T14:50:30Z",
       "comments": [
         {
           "author": "gloinul",
@@ -565,6 +579,13 @@
           "body": "(D)TLS protected SCTP Control Messages was proposed in the call. \n",
           "createdAt": "2026-11-05T15:36:49Z",
           "updatedAt": "2026-11-05T15:36:49Z"
+        },
+        {
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Closing this issue leaving the naming as it is.",
+          "createdAt": "2026-12-03T14:50:30Z",
+          "updatedAt": "2026-12-03T14:50:30Z"
         }
       ]
     },
@@ -573,7 +594,7 @@
       "id": "I_kwDORGnINM8AAAABbzQgQA",
       "title": "Improved trigger of drainage after rekeying",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/52",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -582,8 +603,8 @@
       "labels": [],
       "body": "The procedure in the drainage of the old epoch (Section 6.2.3) is problematic. The issue is really about that the server initiate the drainage in step 7: \n\n`The server key manager proceeds only after both its own TLS handshake has completed (7a) and it has received the client key manager's Read Key Installed control message (7b). Once both conditions are met, it exports both direction key material for both the Primary and Restart DKCs for epoch N+1, installs both the read (receive) key and the write (send) key, starts the drain timer to remove the old (epoch N) DKC, and switches sending to the epoch N+1 DKC. The server key manager sends a Read Key Installed control message (Section 4.2.1) to the client key manager.`\n\nHowever, the client will not install its write key until it receives the RKI from the server. At this point no more SCTP packets using the old extension should be generated. If one knows this has happened then one can safely run a short timer (like 3 seconds) just to ensure that any delayed or reordered packets leaves the network. However, if you don't have an explicit indication of the delivery then the server can't really run a shorter timer than the failure to avoid impacting the ULP. If the RKI would be lost and delayed triggering the drain timer on the server side prior the client starting sending with the new epoch will impact the ULP. So the choice is between T_fail (303 seconds) and 3 seconds. Leaving a longer window of opprotunity for an attacker after a rekey. \n\nThe main issue is that there are no ensured mechanism for the server to know that a particular message has been delivered unless one drain the whole association. Also this would mean an implementation requirement. \n\nThus I think we should consider an additional KM message \"Rekey Completed\" sent by the client to the server, and use server reception of this to start the drainage timer. Thus avoiding all the issues. \n",
       "createdAt": "2026-11-02T10:22:15Z",
-      "updatedAt": "2026-11-06T08:32:29Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:44:07Z",
+      "closedAt": "2026-12-03T14:44:07Z",
       "comments": [
         {
           "author": "gloinul",
@@ -599,15 +620,15 @@
       "id": "I_kwDORGnINM8AAAABb1QEdA",
       "title": "When should the restart DKC be owerwritten during restart",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/53",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Currently the restart section's step 7-12 says it is like Initial. However, this is actually not quite true. There is one important difference and why this may actually be better to model on the rekeying. Namely that the overwriting of the old restart DKC (especially for epoch 3 replacing epoch 3) needs to consider what to do with draining. If one overwrites Restart Epoch 3 directly after the primary write key is in place there will be no drain on the restart. And the spec allows ULPs to use the restart for its own traffic to ensure application session continuation. Thus, there is a point of draining the restart after the primary have been used. \n\nTo make this procedure fast, I would recommend that we resolve issue #52 and in that solution ensures that the server can know when the client has put its write key in place and based on that can wait a short time and then overwrite the restart DKC in its association. \n\nThis procedure may also need to consider when the persistent storage should be overwritten. That maybe should be overwritten as soon as the primary write key and the new restart DKC has been genereated but that requires more thought.  ",
       "createdAt": "2026-11-02T12:40:36Z",
-      "updatedAt": "2026-11-06T12:39:56Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T14:44:09Z",
+      "closedAt": "2026-12-03T14:44:09Z",
       "comments": [
         {
           "author": "teiclap",
@@ -617,6 +638,22 @@
           "updatedAt": "2026-11-06T12:39:56Z"
         }
       ]
+    },
+    {
+      "number": 57,
+      "id": "I_kwDORGnINM8AAAABk0NFBw",
+      "title": "Clarify that KM Server needs to keep it TLS server running all the time",
+      "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/57",
+      "state": "OPEN",
+      "author": "gloinul",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "After the server KM have started its TLS server in the initial establishment it needs to keep it running until the SCTP association is terminated. I will note that a restart if needed due to handing new certificate etc are acceptable but it needs to be available at all time to process incoming TLS handshake messages. \n\nI guess there are two alternative paths of implementation here. One where the KM starts the TLS server on receiving a PPID 4242 message and then forwards it to it. The other is that the KM has an always running TLS server and forwards the PPID=4242 message to it when they arrive. ",
+      "createdAt": "2026-12-03T09:51:12Z",
+      "updatedAt": "2026-12-03T09:55:29Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -2617,21 +2654,21 @@
       "id": "PR_kwDORGnINM8AAAABMTmDuQ",
       "title": "Using DTLS in SCTP in the IANA section and registry names.",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/pull/55",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "gloinul",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "This also changes the PPID names. ",
       "createdAt": "2026-11-02T13:07:35Z",
-      "updatedAt": "2026-11-24T13:28:09Z",
+      "updatedAt": "2026-12-03T14:45:37Z",
       "baseRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "baseRefName": "main",
       "baseRefOid": "ece4e48011da9643141221cf77ecafc63ac24a9d",
       "headRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "headRefName": "issue48",
       "headRefOid": "b86cdeb9810db06126960abc77360581a442fd93",
-      "closedAt": null,
+      "closedAt": "2026-12-03T14:45:36Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
@@ -2663,6 +2700,13 @@
           "body": "Also here we should be able to update this PR to use the \"(D)TLS Protected SCTP\"",
           "createdAt": "2026-11-24T13:22:54Z",
           "updatedAt": "2026-11-24T13:22:54Z"
+        },
+        {
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Agreed to leave it as it is. ",
+          "createdAt": "2026-12-03T14:45:36Z",
+          "updatedAt": "2026-12-03T14:45:36Z"
         }
       ],
       "reviews": [
@@ -2678,6 +2722,32 @@
           "createdAt": "2026-11-02T14:04:16Z",
           "updatedAt": "2026-11-02T14:04:16Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABb9OPqA",
+          "commit": {
+            "abbreviatedOid": "b86cdeb"
+          },
+          "author": "tuexen",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T13:52:28Z",
+          "updatedAt": "2026-12-03T13:52:28Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABb9OvUg",
+          "commit": {
+            "abbreviatedOid": "b86cdeb"
+          },
+          "author": "tuexen",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T13:52:58Z",
+          "updatedAt": "2026-12-03T13:52:58Z",
+          "comments": []
         }
       ]
     },
@@ -2686,24 +2756,26 @@
       "id": "PR_kwDORGnINM8AAAABNTgXMg",
       "title": "Added step 9 to rekey, based on key usage notification",
       "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/pull/56",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "teiclap",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "Even if the chunk draft has not been adjusted yet, here we assume that new key usage is notifies to KM via API.",
       "createdAt": "2026-11-06T12:29:16Z",
-      "updatedAt": "2026-12-01T11:35:37Z",
+      "updatedAt": "2026-12-03T14:44:14Z",
       "baseRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "baseRefName": "main",
       "baseRefOid": "931dd395e1c5364c62c0c3e784d84fdf15d79c6e",
       "headRepository": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
       "headRefName": "issue52",
-      "headRefOid": "414bd67cd221fc3b382ffbea10476290fa45ac7c",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "c38f0218a3fb820cd193d7aaf4bec2c316d56bf8",
+      "closedAt": "2026-12-03T14:44:05Z",
+      "mergedAt": "2026-12-03T14:44:05Z",
+      "mergedBy": "gloinul",
+      "mergeCommit": {
+        "oid": "ad7e1544eab3d1b339aa9a12f3b7cdda06a8a421"
+      },
       "comments": [
         {
           "author": "teiclap",
@@ -3099,6 +3171,19 @@
               "updatedAt": "2026-12-01T11:34:22Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDORGnINM8AAAABb79QgA",
+          "commit": {
+            "abbreviatedOid": "c38f021"
+          },
+          "author": "gloinul",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "With the latest changes I think the procedures and the restart installation and storage is clear and will work as well as it can. ",
+          "createdAt": "2026-12-03T12:26:28Z",
+          "updatedAt": "2026-12-03T12:26:28Z",
+          "comments": []
         }
       ]
     }
