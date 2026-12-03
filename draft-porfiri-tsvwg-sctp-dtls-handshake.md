@@ -694,14 +694,12 @@ write keys.
      the Restart DKC, and stores the Restart DKC in persistent secure
      storage, it calls Require Protected SCTP Packets to enforce
      DTLS chunk protection for all future packets, and informs the ULP
-     that the association is protected. The client then starts the
-     drain timer.
+     that the association is protected.
 
  11. Protected application traffic can begin. When the server key
      manager is notified of the first use of the Primary DKC in a
      received DTLS chunk ({{first-use-indication}}), it starts the drain
-     timer. When the drain timer expires in either peer, they
-     install the Reset DKC.
+     timer.
 
   If the TLS handshake fails, the key managers proceed as described in
   {{error-handling}}.
