@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:19:45.411500+00:00",
+  "timestamp": "2026-12-06T05:25:55.235111+00:00",
   "repo": "teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake",
   "labels": [
     {
@@ -652,6 +652,22 @@
       "body": "After the server KM have started its TLS server in the initial establishment it needs to keep it running until the SCTP association is terminated. I will note that a restart if needed due to handing new certificate etc are acceptable but it needs to be available at all time to process incoming TLS handshake messages. \n\nI guess there are two alternative paths of implementation here. One where the KM starts the TLS server on receiving a PPID 4242 message and then forwards it to it. The other is that the KM has an always running TLS server and forwards the PPID=4242 message to it when they arrive. ",
       "createdAt": "2026-12-03T09:51:12Z",
       "updatedAt": "2026-12-03T09:55:29Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 58,
+      "id": "I_kwDORGnINM8AAAABlLX8Yw",
+      "title": "EKU FATT review on Resumption Tickets",
+      "url": "https://github.com/teiclap/draft-porfiri-tsvwg-sctp-dtls-handshake/issues/58",
+      "state": "OPEN",
+      "author": "gloinul",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "As noted in Tiru's [email](https://mailarchive.ietf.org/arch/msg/tsvwg/3gkyDy1Eh8aaYd6f_t2bSFsGsis/) there is post compromise weakness if resumption ticket are allowed. My suggestion is that we simply forbid usage of resumption tickets to avoid this weakness and thus force a complete new handshake. ",
+      "createdAt": "2026-12-04T10:20:17Z",
+      "updatedAt": "2026-12-04T10:21:11Z",
       "closedAt": null,
       "comments": []
     }
